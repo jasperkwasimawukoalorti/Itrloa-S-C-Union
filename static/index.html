@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>itrola Susu & Credit Union</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--pink:#EC1E7D;--cyan:#00AEEF;--bg:#F6F7F9;--card:#fff;--ink:#1D1E23;--mute:#6B6F7A;--line:#E4E6EB;--soft:#FDE8F2;--sh:0 8px 24px rgba(29,30,35,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161A;--card:#202228;--ink:#F2F3F5;--mute:#9EA3AF;--line:#30333B;--soft:#3A1A2B;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15161A;--card:#202228;--ink:#F2F3F5;--mute:#9EA3AF;--line:#30333B;--soft:#3A1A2B;--sh:0 8px 24px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:21}
+.burger{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);display:grid;place-content:center;gap:5px;cursor:pointer}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--pink)}
+.burger i:nth-child(2){width:14px;background:var(--cyan)}
+.brand{font:800 17px Sora,sans-serif;flex:1}.brand small{display:block;font:500 11px 'DM Sans';color:var(--mute)}
+.ic{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:18px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(300px,84vw);background:var(--card);z-index:41;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:calc(20px + env(safe-area-inset-top,0px)) 14px 20px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+body.open .drawer{transform:none}body.open .scrim{opacity:1;pointer-events:auto}
+.me{display:flex;gap:12px;align-items:center;padding:8px 8px 18px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px;border:0;background:none;border-radius:14px;text-align:left;cursor:pointer;font-weight:500;width:100%}
+.nav.on{background:linear-gradient(90deg,var(--soft),transparent);color:var(--pink);font-weight:700}
+.nav b{background:var(--pink);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;margin-left:auto}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-content:center;font:700 15px Sora;color:#fff;background:var(--pink);flex:none}
+.av.c{background:var(--cyan)}
+.hero{background:linear-gradient(135deg,var(--pink),#9b1fd0 60%,var(--cyan));color:#fff;border-radius:24px;padding:22px;box-shadow:var(--sh)}
+.hero p{margin:0;opacity:.85}.hero h2{font-size:34px;margin:4px 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--pink);color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.97)}.btn.alt{background:var(--cyan)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.w{background:#fff;color:#1D1E23}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px;box-shadow:var(--sh)}
+.card h3{font-size:17px}.mute{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stats b{display:block;font:800 22px Sora}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .5s}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);margin:6px 0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--cyan);outline-offset:1px}
+label{font-size:14px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
+.li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}.li .g{flex:1;min-width:0}.li .g b{display:block;overflow:hidden;text-overflow:ellipsis}
+.in{color:#0a9a55;font-weight:700}.out{color:var(--pink);font-weight:700}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:var(--soft);color:var(--pink)}
+.tag.c{background:rgba(0,174,239,.15);color:var(--cyan)}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:4px 2px}
+.bub{max-width:80%;padding:9px 13px;border-radius:18px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--pink);color:#fff;border-color:transparent}
+.bub small{display:block;font-size:11px;opacity:.7}
+.splash{min-height:80vh;display:grid;place-content:center;text-align:center;gap:10px;max-width:380px;margin:0 auto;padding:20px}
+.splash .disc{margin:0 auto 6px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;opacity:0;transition:.3s;z-index:60;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'GH₵ '+Number(n||0).toLocaleString('en-GH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const LOGO='<svg class="disc" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff" stroke="#E4E6EB"/><g stroke="#EC1E7D" stroke-width="2" fill="none"><path d="M32 10v44M10 32h44M16 16l32 32M48 16L16 48"/></g><g stroke="#00AEEF" stroke-width="2" fill="none"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="16"/></g><circle cx="32" cy="32" r="3.5" fill="#1D1E23"/></svg>';
+const ini=n=>(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const when=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function theme(){const t=ls.get('itr_theme');if(t)document.documentElement.dataset.theme=t}
+function toggleTheme(){const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';ls.set('itr_theme',d.dataset.theme)}
+let T=ls.get('itr_tok'),S={view:'home',open:false,me:null,w:null,reqs:[],circles:[],members:[],pend:null,msgs:[],chat:undefined,mode:'login',err:''};
+const nm=id=>(S.members.find(m=>m.id===id)||{}).name||'A member';
+const W=t=>when(t*1000),KL={deposit:'Deposit',withdrawal:'Withdrawal',loan:'Loan',repayment:'Repayment',dividend:'Dividend'};
+const av=(id,i)=>`<span class="av ${i%2?'c':''}">${esc(ini(nm(id)))}</span>`;
+async function api(p,m='GET',b){const r=await fetch(p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+(T||'')},body:b?JSON.stringify(b):undefined});let d=null;try{d=await r.json()}catch(e){}
+  if(r.status===401&&T&&p!=='/login'){T=null;ls.set('itr_tok','');S.me=null;render()}
+  if(!r.ok)throw new Error(typeof(d&&d.detail)==='string'?d.detail:'Please check what you entered');return d}
+async function refresh(){if(!T)return render();try{
+  const [me,w,rq,c,m]=await Promise.all([api('/me'),api('/wallet'),api('/requests'),api('/circles'),api('/members')]);
+  Object.assign(S,{me,w,reqs:rq,circles:c,members:m});
+  S.msgs=S.chat===undefined?[]:await api('/messages'+(S.chat&&S.chat!=='all'?'?with_='+S.chat:''));
+  S.pend=me.role==='admin'?await api('/admin/pending'):null}catch(e){}render()}
+function render(){const keep={};document.querySelectorAll('input[id],select[id]').forEach(i=>keep[i.id]=i.value);const f=document.activeElement&&document.activeElement.id;
+  document.body.classList.toggle('open',S.open);
+  $('#app').innerHTML=!T?auth():!S.me?`<div class="splash">${LOGO}<p class="mute">Loading…</p></div>`:shell();
+  for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}
+  if(f){const e=document.getElementById(f);if(e)e.focus()}const c=$('.chat');if(c)c.scrollTop=c.scrollHeight}
+function auth(){const m=S.mode,T2={login:'Welcome back',signup:'Join the union',forgot:'Reset your PIN',reset:'Enter your code'},B={login:'Log in',signup:'Sign up',forgot:'Send me a code',reset:'Set new PIN'};
+  return `<div class="splash">${LOGO}<h1>${T2[m]}</h1><p class="mute">itrola Susu &amp; Credit Union</p><div class="card" style="text-align:left">
+${m==='signup'?'<label for="nm">Full name</label><input id="nm" autocomplete="name">':''}<label for="ph">Phone number</label><input id="ph" type="tel" autocomplete="tel" placeholder="024 000 0000">
+${m==='reset'?'<label for="cd">6-digit code from SMS</label><input id="cd" inputmode="numeric" maxlength="6">':''}
+${m==='forgot'?'':`<label for="pi">${m==='reset'?'New PIN':'PIN'} (4 to 6 digits)</label><input id="pi" type="password" inputmode="numeric" maxlength="6">`}
+<p style="color:var(--pink);margin:4px 0" role="alert">${esc(S.err)}</p><button class="btn" style="width:100%" data-a="${m}">${B[m]}</button>
+<p class="mute" style="text-align:center;margin-bottom:0">${m==='login'?'<a href="#" data-a="m:signup">Create account</a> · <a href="#" data-a="m:forgot">Forgot PIN?</a>':'<a href="#" data-a="m:login">Back to log in</a>'}</p></div></div>`}
+const NAV=[['home','🏠','Home'],['circles','🔄','Susu circles'],['wallet','💰','Savings wallet'],['loans','🏦','Loans'],['messages','💬','Messages'],['members','👥','Members'],['profile','👤','My profile']];
+function shell(){const adm=S.me.role==='admin',np=S.pend?S.pend.requests.length:0,nav=adm?NAV.concat([['admin','🛡️','Admin approvals']]):NAV;
+  return `<header><button class="burger" data-a="menu" aria-label="Open menu"><i></i><i></i><i></i></button><div class="brand">itrola Susu Union<small>true image community finance</small></div><button class="ic" data-a="theme" aria-label="Switch light or dark mode">🌗</button></header>
+<div class="scrim" data-a="menu"></div><aside class="drawer"><div class="me">${av(S.me.id,0)}<div><b>${esc(S.me.name)}</b><div class="mute">${esc(S.me.phone)}</div></div></div>
+${nav.map(n=>`<button class="nav ${S.view===n[0]?'on':''}" data-a="go" data-id="${n[0]}"><span>${n[1]}</span>${n[2]}${n[0]==='admin'&&np?`<b>${np}</b>`:''}</button>`).join('')}
+<button class="nav" data-a="logout" style="margin-top:auto"><span>🚪</span>Log out</button></aside><main>${({home,circles,wallet,loans,messages,members,profile,admin})[S.view]()}</main>`}
+const pendingOf=ks=>S.reqs.filter(r=>r.status==='pending'&&ks.includes(r.kind)).map(r=>`<div class="card"><span class="tag">Waiting for admin</span> <b>${fmt(r.amt)}</b> ${KL[r.kind].toLowerCase()} request</div>`).join('');
+function cc(c){const n=c.members.length,mine=c.members.includes(S.me.id),paid=c.paid.includes(S.me.id),all=n&&c.paid.length>=n;
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(c.name)}</h3><span class="tag">${fmt(c.amount)} ${esc(c.freq)}</span></div><p class="mute">Round ${c.round+1} · Pot ${fmt(c.pot)} · ${n} member${n===1?'':'s'}</p>
+${n?`<div class="li">${av(c.receiver,0)}<div class="g"><b>${esc(nm(c.receiver))}${c.receiver===S.me.id?' (you!)':''}</b><span class="mute">receives this round’s pot</span></div></div><div class="bar"><i style="width:${Math.round(c.paid.length/n*100)}%"></i></div><p class="mute">${c.paid.length} of ${n} have paid</p>`:''}
+<div class="row">${!mine?`<button class="btn alt" data-a="join" data-id="${c.id}">Join circle</button>`:paid?'<span class="tag c">You’ve paid this round ✓</span>':`<button class="btn" data-a="pay" data-id="${c.id}">Pay ${fmt(c.amount)}</button>`}${(c.by===S.me.id||S.me.role==='admin')&&n?`<button class="btn ghost" ${all?'':'disabled'} data-a="payout" data-id="${c.id}">Pay out ${esc(nm(c.receiver).split(' ')[0])}</button>`:''}</div></div>`}
+function home(){const w=S.w,mc=S.circles.filter(c=>c.members.includes(S.me.id)),dec=S.reqs.filter(r=>r.status==='declined'&&Date.now()/1e3-r.ts<6048e2),l=w.loan,od=l&&l.pay_by<Date.now()/1e3;
+  return `<div class="hero"><p>Your savings wallet</p><h2>${fmt(w.balance)}</h2><div class="row"><button class="btn w" data-a="go" data-id="wallet">Deposit</button><button class="btn w" data-a="go" data-id="wallet">Withdraw</button></div></div>
+${od?`<div class="card"><span class="tag">Overdue</span> Your loan was due ${W(l.pay_by)}. You owe ${fmt(l.owed)} including late fees.</div>`:''}
+${dec.length?`<div class="card"><h3>Notices</h3>${dec.map(r=>`<div class="li"><span class="tag">Declined</span><div class="g">Your ${KL[r.kind].toLowerCase()} of ${fmt(r.amt)} was declined on ${W(r.ts)}. ${r.reason?'Reason: '+esc(r.reason):'Please ask your admin why.'}</div></div>`).join('')}</div>`:''}
+<div class="stats"><div><b>${mc.length}</b><span class="mute">My circles</span></div><div><b>${S.members.length}</b><span class="mute">Members</span></div><div><b>${fmt(w.pool).replace('GH₵ ','')}</b><span class="mute">Union pool</span></div></div>
+<h3 style="margin:22px 0 0">My susu</h3>${mc.length?mc.map(cc).join(''):'<div class="card"><p>You haven’t joined a susu circle yet.</p><button class="btn" data-a="go" data-id="circles">Browse circles</button></div>'}`}
+function circles(){return `<h2>Susu circles</h2><p class="mute">Everyone pays in each round. One member takes the whole pot, in turns.</p>
+<details class="card" open><summary><b>Start a new circle</b></summary><label for="cn">Circle name</label><input id="cn" placeholder="e.g. Market Women Monday"><label for="ca">Contribution per round (GH₵)</label><input id="ca" type="number" inputmode="decimal" min="1" placeholder="50"><label for="cf">How often</label><select id="cf"><option>weekly</option><option>fortnightly</option><option>monthly</option></select><button class="btn" style="margin-top:8px" data-a="newcircle">Create &amp; join</button></details>
+${S.circles.map(cc).join('')||'<div class="card"><p class="mute">No circles yet. Start the first one above.</p></div>'}`}
+function wallet(){const h=S.reqs.filter(r=>['deposit','withdrawal','dividend'].includes(r.kind)&&r.status!=='pending').sort((a,b)=>b.ts-a.ts);
+  return `<h2>Savings wallet</h2><div class="hero" style="margin-top:12px"><p>Available to withdraw</p><h2 style="margin-bottom:0">${fmt(S.w.available)}</h2></div>${pendingOf(['deposit','withdrawal'])}
+<div class="card"><label for="sa">Amount (GH₵)</label><input id="sa" type="number" inputmode="decimal" min="1" placeholder="0.00"><div class="chips">${[20,50,100,200].map(a=>`<button class="chip" data-a="chip" data-id="${a}">${a}</button>`).join('')}</div>
+<div class="row"><button class="btn" data-a="dep">Deposit</button><button class="btn alt" data-a="wd">Request withdrawal</button></div><p class="mute" style="margin-bottom:0">Hand your deposit to the treasurer; it counts once an admin confirms it. Withdrawals need admin approval too.</p></div>
+<div class="card"><h3>History</h3>${h.length?h.map(r=>{const up=r.kind!=='withdrawal',no=r.status==='declined';return `<div class="li"><span class="av ${up?'c':''}">${up?'+':'−'}</span><div class="g"><b>${KL[r.kind]}${no?' declined':''}</b><span class="mute">${W(r.ts)}${no&&r.reason?' · '+esc(r.reason):''}</span></div><span class="${up?'in':'out'}">${no?'':up?'+':'−'}${fmt(r.amt)}</span></div>`}).join(''):'<p class="mute">Your deposits and withdrawals will show here.</p>'}</div>`}
+function loans(){const w=S.w,l=w.loan,rq=S.reqs.find(r=>r.kind==='loan'&&r.status==='pending'),rr=S.reqs.find(r=>r.kind==='repayment'&&r.status==='pending');
+  return `<h2>Loans</h2><div class="hero" style="margin-top:12px"><p>Union pool</p><h2 style="margin-bottom:0">${fmt(w.pool)}</h2></div>
+${l?`<div class="card"><h3>Your loan</h3><p class="mute">Borrowed ${fmt(l.borrowed)} · pay by ${W(l.pay_by)}</p><h2>${fmt(l.owed)} <span class="mute">left to repay</span></h2>${rr?`<span class="tag">Repayment of ${fmt(rr.amt)} waiting for admin</span>`:'<label for="la">Repayment (GH₵)</label><input id="la" type="number" inputmode="decimal" min="1" placeholder="0.00"><button class="btn" data-a="repay">Record repayment</button>'}</div>`
+:rq?pendingOf(['loan']):`<div class="card"><h3>Request a loan</h3><p class="mute">Borrow up to 3× your savings: ${fmt(w.loan_limit)}. Interest is 5% flat. Late fee: 2% a month.</p><label for="la">Amount (GH₵)</label><input id="la" type="number" inputmode="decimal" min="1" placeholder="0.00"><label for="lm">Repay over</label><select id="lm"><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option></select><button class="btn" data-a="askloan">Request loan</button></div>`}`}
+function messages(){if(S.chat!==undefined){const w=S.chat;return `<div class="row" style="align-items:center"><button class="ic" data-a="back" aria-label="Back">←</button><h2>${w==='all'?'Everyone':esc(nm(w))}</h2></div><div class="card"><div class="chat">${S.msgs.length?S.msgs.map(m=>`<div class="bub ${m.frm===S.me.id?'me':''}">${w==='all'&&m.frm!==S.me.id?`<small>${esc(nm(m.frm))}</small>`:''}${esc(m.text)}<small>${W(m.ts)}</small></div>`).join(''):'<p class="mute">No messages yet. Say hello!</p>'}</div><div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="mt" placeholder="Write a message" style="margin:0"><button class="btn" data-a="send">Send</button></div></div>`}
+  return `<h2>Messages</h2><div class="card"><div class="li" data-a="chat" data-id="all" style="cursor:pointer"><span class="av c">👥</span><div class="g"><b>Everyone</b><span class="mute">Union group chat</span></div></div>${S.members.filter(m=>m.id!==S.me.id).map((m,i)=>`<div class="li" data-a="chat" data-id="${m.id}" style="cursor:pointer">${av(m.id,i+1)}<div class="g"><b>${esc(m.name)}</b><span class="mute">Tap to chat</span></div></div>`).join('')}</div>`}
+function members(){return `<h2>Members</h2><div class="card">${S.members.map((m,i)=>`<div class="li">${av(m.id,i)}<div class="g"><b>${esc(m.name)}${m.id===S.me.id?' (you)':''}</b><span class="mute">${m.role==='admin'?'Admin · ':''}Joined ${W(m.ts)}</span></div>${m.id!==S.me.id?`<button class="btn ghost" data-a="chat" data-id="${m.id}">Message</button>`:''}${S.me.role==='admin'&&m.role!=='admin'?`<button class="btn ghost" data-a="mkadmin" data-id="${m.id}">Make admin</button>`:''}</div>`).join('')}</div>`}
+function admin(){const p=S.pend;return `<h2>Admin approvals</h2><p class="mute">Union pool: ${fmt(p.pool)}</p><div class="card"><h3>Declare a dividend</h3><p class="mute">Interest available to share: ${fmt(p.available_dividend)}. It is split by savings balance.</p><input id="dv" type="number" inputmode="decimal" min="1" placeholder="Amount (GH₵)"><button class="btn alt" data-a="dividend">Share dividend</button></div>
+<div class="card">${p.requests.length?p.requests.map(r=>`<div class="li">${av(r.uid,0)}<div class="g"><b>${esc(r.name)}</b><span class="mute">${KL[r.kind]} · ${fmt(r.amt)}${r.kind==='loan'?' · '+r.months+' months':''} · ${W(r.ts)}</span></div><input id="rs_${r.id}" placeholder="Reason if declining" maxlength="120" style="margin:0;flex-basis:100%"><button class="btn" data-a="approve" data-id="${r.id}">Approve</button><button class="btn ghost" data-a="decline" data-id="${r.id}">Decline</button></div>`).join(''):'<p class="mute">Nothing waiting.</p>'}</div>`}
+function profile(){return `<h2>My profile</h2><div class="card"><div class="me">${av(S.me.id,0)}<div><b>${esc(S.me.name)}</b><div class="mute">${esc(S.me.phone)} · ${S.me.role}</div></div></div><button class="btn alt" data-a="theme">Switch light / dark</button></div>`}
+document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-a]');if(!el)return;ev.preventDefault();const a=el.dataset.a,id=el.dataset.id,v=i=>(document.getElementById(i)||{}).value||'',P=(p,b)=>api(p,'POST',b),done=async t=>{toast(t);await refresh()};
+  try{S.err='';
+  if(a.startsWith('m:')){S.mode=a.slice(2);return render()}
+  if(a==='menu'){S.open=!S.open;return render()}
+  if(a==='go'){S.view=id;S.open=false;S.chat=undefined;return render()}
+  if(a==='theme')return toggleTheme();
+  if(a==='logout'){T=null;ls.set('itr_tok','');S.me=null;S.open=false;return render()}
+  if(a==='login'||a==='signup'){const d=await P('/'+a,{phone:v('ph'),pin:v('pi'),...(a==='signup'?{name:v('nm').trim()}:{})});T=d.token;ls.set('itr_tok',T);return refresh()}
+  if(a==='forgot'){await P('/forgot',{phone:v('ph')});S.mode='reset';render();return toast('If that number is registered, a code is on its way')}
+  if(a==='reset'){await P('/reset',{phone:v('ph'),pin:v('pi'),code:v('cd')});S.mode='login';render();return toast('PIN changed. Please log in')}
+  if(['join','pay','payout'].includes(a)){await P('/circles/'+id+'/'+a);return done('Done')}
+  if(a==='newcircle'){await P('/circles',{name:v('cn').trim(),amount:+v('ca'),freq:v('cf')});return done('Circle created')}
+  if(a==='chip'){document.getElementById('sa').value=id;return}
+  if(a==='dep'||a==='wd'){await P('/requests',{kind:a==='dep'?'deposit':'withdrawal',amount:+v('sa')});return done('Sent to the admin')}
+  if(a==='askloan'){await P('/requests',{kind:'loan',amount:+v('la'),months:+v('lm')});return done('Loan request sent')}
+  if(a==='repay'){await P('/requests',{kind:'repayment',amount:+v('la')});return done('Repayment sent for confirmation')}
+  if(a==='approve'||a==='decline'){await P('/admin/requests/'+id+'/decide',{approve:a==='approve',reason:v('rs_'+id).trim()});return done(a==='approve'?'Approved':'Declined')}
+  if(a==='dividend'){await P('/admin/dividends',{amount:+v('dv')});return done('Dividend shared')}
+  if(a==='mkadmin'){await P('/members/'+id+'/role?role=admin');return done('Admin added')}
+  if(a==='chat'){S.chat=id==='all'?'all':+id;S.view='messages';S.open=false;return refresh()}
+  if(a==='back'){S.chat=undefined;return render()}
+  if(a==='send'){const t=v('mt').trim();if(!t)return;document.getElementById('mt').value='';await P('/messages',{to:S.chat==='all'?null:S.chat,text:t});return refresh()}
+  }catch(e){if(!T){S.err=e.message;render()}else toast(e.message)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mt')document.querySelector('[data-a=send]').click();if(e.key==='Escape'&&S.open){S.open=false;render()}});
+theme();refresh();setInterval(()=>{if(T&&!document.hidden)refresh()},20000);
+</script>
+</body>
+</html>
