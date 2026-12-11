@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment: { DB: /data/union.db }
+    volumes: [ "data:/data" ]
+    restart: always
+  caddy:   # gets a free HTTPS certificate for your domain automatically
+    image: caddy:2
+    ports: [ "80:80", "443:443" ]
+    environment: { DOMAIN: "${DOMAIN}" }
+    volumes: [ "./Caddyfile:/etc/caddy/Caddyfile", "caddy:/data" ]
+    restart: always
+volumes: { data: {}, caddy: {} }
